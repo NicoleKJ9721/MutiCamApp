@@ -6,3 +6,6 @@ MvSDKLog/
 template
 third_party/opencv/bin/opencv_world4100d.dll
 third_party/opencv/bin/opencv_world4100d.pdb
+src.zip
+.vs
+out

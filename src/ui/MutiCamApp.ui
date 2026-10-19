@@ -42,7 +42,7 @@
        </font>
       </property>
       <property name="currentIndex">
-       <number>0</number>
+       <number>6</number>
       </property>
       <widget class="QWidget" name="tabMain">
        <attribute name="title">
@@ -5160,7 +5160,7 @@ QPushButton:disabled {
                   <string>font-weight: bold; padding: 8px; border: 1px solid #ddd; background-color: #fafafa;</string>
                  </property>
                  <property name="text">
-                  <string>Z轴</string>
+                  <string>X轴</string>
                  </property>
                  <property name="alignment">
                   <set>Qt::AlignmentFlag::AlignCenter</set>
@@ -5326,7 +5326,7 @@ QPushButton:disabled {
                   <string>font-weight: bold; padding: 8px; border: 1px solid #ddd; background-color: #fafafa;</string>
                  </property>
                  <property name="text">
-                  <string>X轴</string>
+                  <string>Z轴</string>
                  </property>
                  <property name="alignment">
                   <set>Qt::AlignmentFlag::AlignCenter</set>
@@ -5560,19 +5560,6 @@ QPushButton:disabled {
                     <string>X-Y轴控制</string>
                    </property>
                    <layout class="QGridLayout" name="gridLayout_xyControl">
-                    <item row="0" column="1">
-                     <widget class="QPushButton" name="btnMoveYUp">
-                      <property name="minimumSize">
-                       <size>
-                        <width>60</width>
-                        <height>40</height>
-                       </size>
-                      </property>
-                      <property name="text">
-                       <string>Y+</string>
-                      </property>
-                     </widget>
-                    </item>
                     <item row="1" column="1">
                      <widget class="QLabel" name="labelXYCenter">
                       <property name="minimumSize">
@@ -5589,7 +5576,20 @@ QPushButton:disabled {
                       </property>
                      </widget>
                     </item>
-                    <item row="2" column="1">
+                    <item row="0" column="1">
+                     <widget class="QPushButton" name="btnMoveXRight">
+                      <property name="minimumSize">
+                       <size>
+                        <width>60</width>
+                        <height>40</height>
+                       </size>
+                      </property>
+                      <property name="text">
+                       <string>X+</string>
+                      </property>
+                     </widget>
+                    </item>
+                    <item row="1" column="0">
                      <widget class="QPushButton" name="btnMoveYDown">
                       <property name="minimumSize">
                        <size>
@@ -5602,21 +5602,8 @@ QPushButton:disabled {
                       </property>
                      </widget>
                     </item>
-                    <item row="1" column="0">
-                     <widget class="QPushButton" name="btnMoveZUp">
-                      <property name="minimumSize">
-                       <size>
-                        <width>60</width>
-                        <height>40</height>
-                       </size>
-                      </property>
-                      <property name="text">
-                       <string>X+</string>
-                      </property>
-                     </widget>
-                    </item>
-                    <item row="1" column="2">
-                     <widget class="QPushButton" name="btnMoveZDown">
+                    <item row="2" column="1">
+                     <widget class="QPushButton" name="btnMoveXLeft">
                       <property name="minimumSize">
                        <size>
                         <width>60</width>
@@ -5625,6 +5612,19 @@ QPushButton:disabled {
                       </property>
                       <property name="text">
                        <string>X-</string>
+                      </property>
+                     </widget>
+                    </item>
+                    <item row="1" column="2">
+                     <widget class="QPushButton" name="btnMoveYUp">
+                      <property name="minimumSize">
+                       <size>
+                        <width>60</width>
+                        <height>40</height>
+                       </size>
+                      </property>
+                      <property name="text">
+                       <string>Y+</string>
                       </property>
                      </widget>
                     </item>
@@ -5650,7 +5650,7 @@ QPushButton:disabled {
                    </property>
                    <layout class="QVBoxLayout" name="verticalLayout_zControl">
                     <item>
-                     <widget class="QPushButton" name="btnMoveXLeft">
+                     <widget class="QPushButton" name="btnMoveZUp">
                       <property name="minimumSize">
                        <size>
                         <width>60</width>
@@ -5658,7 +5658,7 @@ QPushButton:disabled {
                        </size>
                       </property>
                       <property name="text">
-                       <string>Z-</string>
+                       <string>Z+</string>
                       </property>
                      </widget>
                     </item>
@@ -5679,7 +5679,7 @@ QPushButton:disabled {
                      </widget>
                     </item>
                     <item>
-                     <widget class="QPushButton" name="btnMoveXRight">
+                     <widget class="QPushButton" name="btnMoveZDown">
                       <property name="minimumSize">
                        <size>
                         <width>60</width>
@@ -5687,7 +5687,7 @@ QPushButton:disabled {
                        </size>
                       </property>
                       <property name="text">
-                       <string>Z+</string>
+                       <string>Z-</string>
                       </property>
                      </widget>
                     </item>
@@ -5712,7 +5712,44 @@ QPushButton:disabled {
                     <string>绝对位置移动</string>
                    </property>
                    <layout class="QGridLayout" name="gridLayout_absoluteMove">
-                    <item row="2" column="1">
+                    <item row="2" column="0">
+                     <widget class="QLabel" name="labelTargetY">
+                      <property name="text">
+                       <string>目标Y(μm):</string>
+                      </property>
+                     </widget>
+                    </item>
+                    <item row="5" column="2">
+                     <widget class="QPushButton" name="btnMoveToZ">
+                      <property name="styleSheet">
+                       <string notr="true">QPushButton {
+    background-color: #9C27B0; /* 紫色背景 */
+    color: white;
+    border-radius: 5px;
+    margin: 2px;
+    border: 2px solid transparent;
+}
+QPushButton:hover {
+    background-color: #8e24aa; /* 悬停时变深紫 */
+    border: 2px solid plum;
+}
+QPushButton:pressed {
+    background-color: #7b1fa2; /* 按下时更深紫 */
+    border: 2px solid purple;
+}
+QPushButton:disabled {
+    background-color: #808080; /* 灰色背景表示禁用 */
+    color: #C0C0C0; /* 浅灰色文字 */
+    border: 2px solid #606060; /* 深灰色边框 */
+}
+</string>
+                      </property>
+                      <property name="text">
+                       <string>移动到Z</string>
+                      </property>
+                     </widget>
+                    </item>
+                    <item row="5" column="1">
                      <widget class="QDoubleSpinBox" name="spinBoxTargetZ">
                       <property name="decimals">
                        <number>3</number>
@@ -5725,7 +5762,7 @@ QPushButton:disabled {
                       </property>
                      </widget>
                     </item>
-                    <item row="1" column="1">
+                    <item row="2" column="1">
                      <widget class="QDoubleSpinBox" name="spinBoxTargetY">
                       <property name="decimals">
                        <number>3</number>
@@ -5738,7 +5775,7 @@ QPushButton:disabled {
                       </property>
                      </widget>
                     </item>
-                    <item row="4" column="1">
+                    <item row="6" column="1">
                      <widget class="QPushButton" name="btnMoveToXYZ">
                       <property name="sizePolicy">
                        <sizepolicy hsizetype="Minimum" vsizetype="Preferred">
@@ -5774,21 +5811,21 @@ QPushButton:disabled {
                       </property>
                      </widget>
                     </item>
-                    <item row="4" column="0">
+                    <item row="6" column="0">
                      <widget class="QLabel" name="labelMoveXYZ">
                       <property name="text">
                        <string>同时移动:</string>
                       </property>
                      </widget>
                     </item>
-                    <item row="2" column="0">
+                    <item row="5" column="0">
                      <widget class="QLabel" name="labelTargetZ">
                       <property name="text">
-                       <string>目标X(μm):</string>
+                       <string>目标Z(μm):</string>
                       </property>
                      </widget>
                     </item>
-                    <item row="1" column="2">
+                    <item row="2" column="2">
                      <widget class="QPushButton" name="btnMoveToY">
                       <property name="styleSheet">
                        <string notr="true">QPushButton {
@@ -5818,7 +5855,7 @@ QPushButton:disabled {
                       </property>
                      </widget>
                     </item>
-                    <item row="4" column="2">
+                    <item row="6" column="2">
                      <widget class="QPushButton" name="btnGetCurrentPos">
                       <property name="text">
                        <string>读取当前位置</string>
@@ -5826,50 +5863,13 @@ QPushButton:disabled {
                      </widget>
                     </item>
                     <item row="1" column="0">
-                     <widget class="QLabel" name="labelTargetY">
-                      <property name="text">
-                       <string>目标Y(μm):</string>
-                      </property>
-                     </widget>
-                    </item>
-                    <item row="2" column="2">
-                     <widget class="QPushButton" name="btnMoveToZ">
-                      <property name="styleSheet">
-                       <string notr="true">QPushButton {
-    background-color: #9C27B0; /* 紫色背景 */
-    color: white;
-    border-radius: 5px;
-    margin: 2px;
-    border: 2px solid transparent;
-}
-QPushButton:hover {
-    background-color: #8e24aa; /* 悬停时变深紫 */
-    border: 2px solid plum;
-}
-QPushButton:pressed {
-    background-color: #7b1fa2; /* 按下时更深紫 */
-    border: 2px solid purple;
-}
-QPushButton:disabled {
-    background-color: #808080; /* 灰色背景表示禁用 */
-    color: #C0C0C0; /* 浅灰色文字 */
-    border: 2px solid #606060; /* 深灰色边框 */
-}
-</string>
-                      </property>
-                      <property name="text">
-                       <string>移动到X</string>
-                      </property>
-                     </widget>
-                    </item>
-                    <item row="3" column="0">
                      <widget class="QLabel" name="labelTargetX">
                       <property name="text">
-                       <string>目标Z(μm):</string>
+                       <string>目标X(μm):</string>
                       </property>
                      </widget>
                     </item>
-                    <item row="3" column="1">
+                    <item row="1" column="1">
                      <widget class="QDoubleSpinBox" name="spinBoxTargetX">
                       <property name="decimals">
                        <number>3</number>
@@ -5882,7 +5882,7 @@ QPushButton:disabled {
                       </property>
                      </widget>
                     </item>
-                    <item row="3" column="2">
+                    <item row="1" column="2">
                      <widget class="QPushButton" name="btnMoveToX">
                       <property name="styleSheet">
                        <string notr="true">QPushButton {
@@ -5908,7 +5908,7 @@ QPushButton:disabled {
 </string>
                       </property>
                       <property name="text">
-                       <string>移动到Z</string>
+                       <string>移动到X</string>
                       </property>
                      </widget>
                     </item>

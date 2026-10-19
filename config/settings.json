@@ -23,9 +23,11 @@
         "unit": "μm"
     },
     "LeftCamSN": "Vir90528405",
+    "LineCircleThickness": 2,
     "LineDetMaxGap": 10,
     "LineDetMinLength": 50,
     "LineDetThreshold": 50,
+    "OverlayTextSize": 12,
     "PhysicalButtonBaudRate": 9600,
     "PhysicalButtonPort": "COM5",
     "StageControllerPort": "COM1",
@@ -62,9 +64,9 @@
         "scale_min": 0.9,
         "sub_pixel": "least_squares"
     },
-    "UIHeight": 890,
+    "UIHeight": 730,
     "UIWidth": 1536,
-    "VerCamSN": "Vir53522502",
+    "VerCamSN": "Vir9646479",
     "VerticalCalibration": {
         "accuracy": 0,
         "calibrationTime": "",

@@ -5990,18 +5990,18 @@ void MutiCamApp::onMoveXLeftClicked()
 {
     if (m_isEmergencyStopActive) {
         // 急停态下直接忽略，避免弹窗干扰
-        qWarning() << "急停状态下忽略Z-移动";
+        qWarning() << "急停状态下忽略X-移动";
         return;
     }
-    
+
     if (m_currentMotionMode == MotionMode::Jog) {
         // 点动模式：移动固定步长
         if (m_axisController && !m_axisController->isAxisEnabled(AxisControl::AxisIndex::X_AXIS)) {
-            qWarning() << "Z轴未使能，忽略Z-点动";
+            qWarning() << "X轴未使能，忽略X-点动";
             return;
         }
         double stepSize = getCurrentStepSize();
-        qDebug() << "Z轴负方向点动，步长：" << stepSize << "μm";
+        qDebug() << "X轴负方向点动，步长：" << stepSize << "μm";
 
         // 更新当前位置
         updateCurrentPosition(-stepSize, 0, 0);
@@ -6018,7 +6018,7 @@ void MutiCamApp::onMoveXLeftClicked()
             } else {
                 // 错误已通过 errorOccurred 信号处理，避免重复弹窗
                 if (m_logManager) {
-                    QString errorMsg = QString("Z轴负向移动失败：%1").arg(m_axisController->getLastErrorString());
+                    QString errorMsg = QString("X轴负向移动失败：%1").arg(m_axisController->getLastErrorString());
                     m_logManager->log(errorMsg, LogLevel::WARNING);
                 }
             }
@@ -6045,18 +6045,18 @@ void MutiCamApp::onMoveXLeftClicked()
 void MutiCamApp::onMoveXRightClicked()
 {
     if (m_isEmergencyStopActive) {
-        qWarning() << "急停状态下忽略Z+移动";
+        qWarning() << "急停状态下忽略X+移动";
         return;
     }
-    
+
     if (m_currentMotionMode == MotionMode::Jog) {
         // 点动模式：移动固定步长
         if (m_axisController && !m_axisController->isAxisEnabled(AxisControl::AxisIndex::X_AXIS)) {
-            qWarning() << "Z轴未使能，忽略Z+点动";
+            qWarning() << "X轴未使能，忽略X+点动";
             return;
         }
         double stepSize = getCurrentStepSize();
-        qDebug() << "Z轴正方向点动，步长：" << stepSize << "μm";
+        qDebug() << "X轴正方向点动，步长：" << stepSize << "μm";
 
         // 更新当前位置
         updateCurrentPosition(stepSize, 0, 0);
@@ -6073,7 +6073,7 @@ void MutiCamApp::onMoveXRightClicked()
             } else {
                 // 错误已通过 errorOccurred 信号处理，避免重复弹窗
                 if (m_logManager) {
-                    QString errorMsg = QString("Z轴正向移动失败：%1").arg(m_axisController->getLastErrorString());
+                    QString errorMsg = QString("X轴正向移动失败：%1").arg(m_axisController->getLastErrorString());
                     m_logManager->log(errorMsg, LogLevel::WARNING);
                 }
             }
@@ -6207,18 +6207,18 @@ void MutiCamApp::onMoveYDownClicked()
 void MutiCamApp::onMoveZUpClicked()
 {
     if (m_isEmergencyStopActive) {
-        qWarning() << "急停状态下忽略X+移动";
+        qWarning() << "急停状态下忽略Z+移动";
         return;
     }
-    
+
     if (m_currentMotionMode == MotionMode::Jog) {
         // 点动模式：移动固定步长
         if (m_axisController && !m_axisController->isAxisEnabled(AxisControl::AxisIndex::Z_AXIS)) {
-            qWarning() << "X轴未使能，忽略X+点动";
+            qWarning() << "Z轴未使能，忽略Z+点动";
             return;
         }
         double stepSize = getCurrentStepSize();
-        qDebug() << "X轴正方向点动，步长：" << stepSize << "μm";
+        qDebug() << "Z轴正方向点动，步长：" << stepSize << "μm";
 
         // 更新当前位置
         updateCurrentPosition(0, 0, stepSize);
@@ -6235,7 +6235,7 @@ void MutiCamApp::onMoveZUpClicked()
             } else {
                 // 错误已通过 errorOccurred 信号处理，避免重复弹窗
                 if (m_logManager) {
-                    QString errorMsg = QString("X轴正向移动失败：%1").arg(m_axisController->getLastErrorString());
+                    QString errorMsg = QString("Z轴正向移动失败：%1").arg(m_axisController->getLastErrorString());
                     m_logManager->log(errorMsg, LogLevel::WARNING);
                 }
             }
@@ -6261,18 +6261,18 @@ void MutiCamApp::onMoveZUpClicked()
 void MutiCamApp::onMoveZDownClicked()
 {
     if (m_isEmergencyStopActive) {
-        qWarning() << "急停状态下忽略X-移动";
+        qWarning() << "急停状态下忽略Z-移动";
         return;
     }
-    
+
     if (m_currentMotionMode == MotionMode::Jog) {
         // 点动模式：移动固定步长
         if (m_axisController && !m_axisController->isAxisEnabled(AxisControl::AxisIndex::Z_AXIS)) {
-            qWarning() << "X轴未使能，忽略X-点动";
+            qWarning() << "Z轴未使能，忽略Z-点动";
             return;
         }
         double stepSize = getCurrentStepSize();
-        qDebug() << "X轴负方向点动，步长：" << stepSize << "μm";
+        qDebug() << "Z轴负方向点动，步长：" << stepSize << "μm";
 
         // 更新当前位置
         updateCurrentPosition(0, 0, -stepSize);
@@ -6289,7 +6289,7 @@ void MutiCamApp::onMoveZDownClicked()
             } else {
                 // 错误已通过 errorOccurred 信号处理，避免重复弹窗
                 if (m_logManager) {
-                    QString errorMsg = QString("X轴负向移动失败：%1").arg(m_axisController->getLastErrorString());
+                    QString errorMsg = QString("Z轴负向移动失败：%1").arg(m_axisController->getLastErrorString());
                     m_logManager->log(errorMsg, LogLevel::WARNING);
                 }
             }
@@ -8681,20 +8681,20 @@ void MutiCamApp::updateMotionButtonTexts()
 {
     if (m_currentMotionMode == MotionMode::Jog) {
         // 点动模式：显示方向
-        ui->btnMoveXLeft->setText("Z-");
-        ui->btnMoveXRight->setText("Z+");
+        ui->btnMoveXLeft->setText("X-");
+        ui->btnMoveXRight->setText("X+");
         ui->btnMoveYUp->setText("Y+");
         ui->btnMoveYDown->setText("Y-");
-        ui->btnMoveZUp->setText("X+");
-        ui->btnMoveZDown->setText("X-");
+        ui->btnMoveZUp->setText("Z+");
+        ui->btnMoveZDown->setText("Z-");
     } else {
         // 连续模式：根据当前状态显示开始/停止
-        ui->btnMoveXLeft->setText(m_continuousMotionStates[0].isMoving && m_continuousMotionStates[0].direction == -1 ? "停止Z-" : "Z-");
-        ui->btnMoveXRight->setText(m_continuousMotionStates[0].isMoving && m_continuousMotionStates[0].direction == 1 ? "停止Z+" : "Z+");
+        ui->btnMoveXLeft->setText(m_continuousMotionStates[0].isMoving && m_continuousMotionStates[0].direction == -1 ? "停止X-" : "X-");
+        ui->btnMoveXRight->setText(m_continuousMotionStates[0].isMoving && m_continuousMotionStates[0].direction == 1 ? "停止X+" : "X+");
         ui->btnMoveYUp->setText(m_continuousMotionStates[1].isMoving && m_continuousMotionStates[1].direction == 1 ? "停止Y+" : "Y+");
         ui->btnMoveYDown->setText(m_continuousMotionStates[1].isMoving && m_continuousMotionStates[1].direction == -1 ? "停止Y-" : "Y-");
-        ui->btnMoveZUp->setText(m_continuousMotionStates[2].isMoving && m_continuousMotionStates[2].direction == 1 ? "停止X+" : "X+");
-        ui->btnMoveZDown->setText(m_continuousMotionStates[2].isMoving && m_continuousMotionStates[2].direction == -1 ? "停止X-" : "X-");
+        ui->btnMoveZUp->setText(m_continuousMotionStates[2].isMoving && m_continuousMotionStates[2].direction == 1 ? "停止Z+" : "Z+");
+        ui->btnMoveZDown->setText(m_continuousMotionStates[2].isMoving && m_continuousMotionStates[2].direction == -1 ? "停止Z-" : "Z-");
     }
 }
 
